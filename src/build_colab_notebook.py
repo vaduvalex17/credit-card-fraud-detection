@@ -37,7 +37,7 @@ else:                                      # Colab: clonează proiectul
         subprocess.run(["git", "clone", "-q", REPO_URL, "credit-card-fraud-detection"], check=True)
     root = Path("credit-card-fraud-detection")
 os.chdir(root.resolve() / "src")
-print("Folder de lucru:", Path.cwd())
+print("Proiect pregătit în:", root.resolve().name)
 
 
 def run(*args):
@@ -99,7 +99,7 @@ def run(*args):
          "        for f in sorted(Path('..', d).rglob('*')):\n"
          "            if f.is_file():\n"
          "                z.write(f, f.relative_to('..'))\n"
-         "print(arch, f'{arch.stat().st_size / 1e6:.1f} MB')\n"
+         "print(arch.name, f'{arch.stat().st_size / 1e6:.1f} MB')\n"
          "if 'google.colab' in sys.modules:\n"
          "    from google.colab import files\n"
          "    files.download(arch)"),
