@@ -1,0 +1,11 @@
+{
+  "model": "logreg",
+  "best_cv_auprc": 0.742876934162424,
+  "best_cv_std": 0.060232662835688094,
+  "n_trials": 30,
+  "cv_folds": 5,
+  "params": {
+    "pos_class_weight": 130.5669273469744,
+    "C": 83.13080461236305
+  }
+}

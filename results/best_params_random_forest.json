@@ -1,0 +1,14 @@
+{
+  "model": "random_forest",
+  "best_cv_auprc": 0.8314854578347796,
+  "best_cv_std": 0.06368510421734393,
+  "n_trials": 15,
+  "cv_folds": 3,
+  "params": {
+    "class_weight": "balanced_subsample",
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt"
+  }
+}

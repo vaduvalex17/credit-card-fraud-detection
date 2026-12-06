@@ -1,0 +1,14 @@
+# mediu virtual
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# dataset (144 MB, peste limita GitHub) — se descarcă cu src/download_data.py
+data/creditcard.csv
+data/splits/
+
+# loguri wandb locale
+src/wandb/debug*.log
+src/wandb/latest-run
+src/wandb/*/logs/

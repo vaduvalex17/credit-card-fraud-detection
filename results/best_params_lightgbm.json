@@ -1,0 +1,19 @@
+{
+  "model": "lightgbm",
+  "best_cv_auprc": 0.8436930769510678,
+  "best_cv_std": 0.07207555067464613,
+  "n_trials": 40,
+  "cv_folds": 5,
+  "params": {
+    "n_estimators": 750,
+    "learning_rate": 0.012649667794800692,
+    "num_leaves": 20,
+    "max_depth": 8,
+    "min_child_samples": 22,
+    "subsample": 0.9153493814737419,
+    "colsample_bytree": 0.4688640603405813,
+    "reg_lambda": 2.2386083381980346,
+    "reg_alpha": 0.0010766919475057395,
+    "scale_pos_weight": 1.9387128167706371
+  }
+}

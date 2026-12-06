@@ -1,0 +1,12 @@
+antrenat logreg
+antrenat random_forest
+antrenat xgboost
+antrenat lightgbm
+                 model  threshold  val_auprc  test_auprc  test_roc_auc  test_precision  test_recall  test_f1  test_mcc  test_tp  test_fp  test_fn
+Ansamblu (XGB+LGBM+RF)   0.752023   0.888103    0.819673      0.974818        0.985507     0.715789 0.829268  0.839677       68        1       27
+               XGBoost   0.841695   0.887525    0.821922      0.975829        0.985714     0.726316 0.836364  0.845925       69        1       26
+              LightGBM   0.601657   0.887161    0.824719      0.973594        0.985507     0.715789 0.829268  0.839677       68        1       27
+         Random Forest   0.519394   0.872275    0.807534      0.937297        0.930556     0.705263 0.802395  0.809849       67        5       28
+   Logistic Regression   0.995551   0.807380    0.689126      0.959764        0.837209     0.757895 0.795580  0.796242       72       14       23
+Model final (cel mai bun AUPRC pe validare): Ansamblu (XGB+LGBM+RF)
+Top SHAP: {'V14': 1.9819999933242798, 'V4': 1.9160000085830688, 'V12': 1.1979999542236328, 'V11': 0.7929999828338623, 'V10': 0.7480000257492065, 'V8': 0.7379999756813049, 'V3': 0.7080000042915344, 'V26': 0.49000000953674316, 'V15': 0.4620000123977661, 'V1': 0.4020000100135803}
