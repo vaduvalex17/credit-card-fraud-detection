@@ -1,6 +1,19 @@
 """Generează notebooks/01_EDA.ipynb (rulează apoi cu nbconvert --execute)."""
 import nbformat as nbf
-from common import ROOT
+from common import REPO_URL, ROOT
+
+# Celulă de setup comună: dacă notebook-ul e deschis singur (ex. Google Colab), clonează
+# proiectul și intră în folderul notebooks/; apoi descarcă datasetul dacă lipsește.
+COLAB_SETUP = f'''import os, sys, subprocess
+from pathlib import Path
+
+REPO_URL = "{REPO_URL}"
+if not Path("../src/common.py").exists():  # notebook deschis fără restul proiectului (ex. Colab)
+    if not Path("credit-card-fraud-detection").exists():
+        subprocess.run(["git", "clone", "-q", REPO_URL, "credit-card-fraud-detection"], check=True)
+    os.chdir("credit-card-fraud-detection/notebooks")
+if not Path("../data/creditcard.csv").exists():
+    subprocess.run([sys.executable, "download_data.py"], cwd="../src", check=True)'''
 
 nb = nbf.v4.new_notebook()
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
@@ -8,6 +21,9 @@ cells = [
     md("# 01 — Exploratory Data Analysis (EDA)\n"
        "**Proiect:** Detecția tranzacțiilor frauduloase cu carduri de credit\n\n"
        "Dataset: [Kaggle — mlg-ulb/creditcardfraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)"),
+    md("**Google Colab:** celula următoare clonează proiectul și descarcă datasetul "
+       "(local, în folderul proiectului, nu face nimic)."),
+    code(COLAB_SETUP),
     code("import sys; sys.path.insert(0, '../src')\n"
          "import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns\n"
          "from common import load_raw, add_features, FIG_DIR\n"

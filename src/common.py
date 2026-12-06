@@ -24,6 +24,7 @@ RESULTS_DIR = ROOT / "results"
 FIG_DIR = ROOT / "reports" / "figures"
 MODELS_DIR = ROOT / "models"
 
+REPO_URL = "https://github.com/vaduvalex17/credit-card-fraud-detection.git"
 SEED = 42
 TARGET = "Class"
 

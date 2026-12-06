@@ -12,3 +12,6 @@ data/splits/
 src/wandb/debug*.log
 src/wandb/latest-run
 src/wandb/*/logs/
+
+# arhiva generată de notebooks/00_Colab_proiect_complet.ipynb
+rezultate_fraud.zip
